@@ -18,6 +18,7 @@ export const site = {
     "Sounak Dutta — backend and AI engineer. Platform reliability at Mentoria, creator of Ruxip, LangGraph agents and RAG systems.",
   links: {
     email: "duttarick2030@gmail.com", // TODO: confirm which email you want public
+    phone: "+91 8100279796",
     github: "https://github.com/KillerHeller6203",
     linkedin: "https://www.linkedin.com/in/dutta-sounak",
     leetcode: "https://leetcode.com/u/RickDutta1966/",
@@ -167,13 +168,13 @@ export const experience: Job[] = [
     company: "Mentoria",
     current: true,
     highlights: [
-      { value: "130+", label: "merged PRs in 3 months" },
+      { value: "130+", label: "merged PRs on Arya 2.0" },
       { value: "−50%", label: "peak memory, job-sync worker" },
       { value: "12×", label: "faster hot analytics query" },
     ],
     bullets: [
       "Conceived and built an AI-powered LaTeX resume editor (Overleaf-style) end to end: a sandboxed LaTeX/XeLaTeX compile service, 60+ templates with a font picker, and an LLM chat assistant with plan-based limits that rewrites resumes with preview, apply and undo.",
-      "Shipped 130+ merged PRs to a production FastAPI + Next.js platform in 3 months, spanning the email outreach engine, the job-data pipeline, observability and frontend performance.",
+      "Shipped 130+ merged PRs to Arya 2.0, the production FastAPI + Next.js platform, over its last 3 months, spanning the email outreach engine, the job-data pipeline, observability and frontend performance.",
       "Hardened the automated email outreach and follow-up engine: crash recovery for stuck sends, mailbox reconnect handling, deadlock fixes, and correct sequence stops, using Celery, PostgreSQL row locking and idempotent claims.",
       "Cut the daily job-sync worker's peak memory by ~50% (3.7 GB to 1.8 GB) with paged loading, and sped up a hot analytics query 12× (32.5 s to 2.6 s).",
       "Built A/B testing infrastructure for outreach emails (randomized, sticky assignment, recorded at send time) and ran experiments on follow-up timing and subject lines.",
@@ -187,7 +188,10 @@ export const experience: Job[] = [
     company: "CubeStaX",
     current: false,
     bullets: [
-      "Built multi-step LangGraph agents, grounded RAG pipelines and MCP servers for production apps.",
+      "Built production-grade AI agent systems, designing and developing multi-step autonomous agents with LangGraph.",
+      "Built grounded RAG pipelines for document-aware AI applications, so answers stay tied to the source documents.",
+      "Created MCP (Model Context Protocol) servers that expose tools and context to LLMs in a standardized way.",
+      "Integrated these agentic workflows into full-stack applications, with a focus on reliability and real-world usability.",
     ],
   },
 ];
