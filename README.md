@@ -17,12 +17,15 @@ Then open http://localhost:3000.
 Every word and link on the site is in **`src/content/site.ts`**.
 Lines marked `TODO` still need real values (domain, Ruxip links, résumé PDF).
 
-## Add a Ruxip demo video
+## The Ruxip demo
+
+The hero and the case study page (`/ruxip`) play an animated Ruxip demo
+(`src/components/agent-demo.tsx`), the same one as on ruxip.site.
+
+To show a screen recording on the case study page instead:
 
 1. Put the video at `public/ruxip-demo.mp4` (keep it small, under ~10 MB).
 2. In `src/content/site.ts`, set `ruxip.video` to `"/ruxip-demo.mp4"`.
-
-It then plays at the top of the case study page (`/ruxip`) instead of the agent preview.
 
 ## Change the accent colour
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
-import { AgentPreview } from "@/components/agent-preview";
+import { AgentDemo } from "@/components/agent-demo";
 import { Contact, Footer } from "@/components/sections/contact";
 import { Navbar } from "@/components/sections/navbar";
 import { Badge } from "@/components/ui/badge";
@@ -69,7 +69,7 @@ export default function RuxipCaseStudy() {
           </div>
         </section>
 
-        {/* Demo: a real video once you add one, otherwise the agent preview */}
+        {/* Demo: a real video if you add one, otherwise the animated agent demo */}
         <section aria-label="Demo" className="mx-auto max-w-6xl px-6 pt-14">
           <Card className="items-center overflow-hidden bg-muted/40 px-6 py-12">
             {ruxip.video ? (
@@ -84,11 +84,11 @@ export default function RuxipCaseStudy() {
               />
             ) : (
               <div className="w-full max-w-[520px]">
-                <AgentPreview />
+                <AgentDemo />
               </div>
             )}
             <p className="mt-6 text-center text-sm text-muted-foreground">
-              Ask in plain English → Ruxip plans the actions → you approve → it runs and logs them.
+              The same demo that plays on ruxip.site: ask in plain English → review the plan → approve → it runs, with undo.
             </p>
           </Card>
         </section>

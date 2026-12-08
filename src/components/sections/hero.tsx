@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { AgentPreview } from "@/components/agent-preview";
+import { AgentDemo } from "@/components/agent-demo";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -57,7 +57,7 @@ export function Hero() {
           </div>
         </div>
 
-        <AgentPreview />
+        <AgentDemo />
       </div>
     </section>
   );

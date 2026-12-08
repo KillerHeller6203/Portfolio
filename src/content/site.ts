@@ -52,8 +52,8 @@ export const ruxip = {
     "The AI never runs commands on its own. It picks from a fixed menu of actions; my code validates, previews, runs and logs every one. I built the desktop app, server, website and billing alone.",
   site: "https://ruxip.site",
   caseStudy: "/ruxip",
-  // Put a demo video at public/ruxip-demo.mp4 and set this to "/ruxip-demo.mp4"
-  // to show it at the top of the case study page.
+  // Optional: a screen recording at public/ruxip-demo.mp4 ("/ruxip-demo.mp4")
+  // replaces the animated demo at the top of the case study page.
   video: "",
   stack: ["C# / .NET 8", "WPF", "ASP.NET Core", "xUnit", "Next.js", "Supabase", "Razorpay"],
   architecture: {
