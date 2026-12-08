@@ -6,7 +6,7 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="mx-auto grid max-w-6xl scroll-mt-20 gap-10 px-6 pt-24 lg:grid-cols-[320px_1fr] lg:gap-16"
+      className="mx-auto grid max-w-6xl gap-10 mt-24 px-6 lg:grid-cols-[320px_1fr] lg:gap-16"
     >
       <SectionHeading index="04" label="Experience" title="Where I've shipped." />
 

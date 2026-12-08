@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 
 export function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-6 pt-28">
+    <section id="contact" className="mx-auto max-w-6xl mt-28 px-6">
       <Card className="flex flex-col items-start justify-between gap-6 bg-muted/40 p-8 sm:p-14 md:flex-row md:items-center">
         <div>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Have a role or an idea?</h2>

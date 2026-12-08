@@ -24,7 +24,7 @@ export function Ruxip() {
   const { architecture: a } = ruxip;
 
   return (
-    <section id="work" className="mx-auto max-w-6xl scroll-mt-20 px-6 pt-28">
+    <section id="work" className="mx-auto max-w-6xl mt-28 px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading index="01" label="Featured" title={ruxip.title} />
         <div className="flex items-center gap-6 text-[15px] font-medium">

@@ -81,7 +81,7 @@
   html {
     scroll-behavior: smooth;
     /* keeps the sticky navbar from covering the top of a page or section */
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 6rem;
   }
   body {
     @apply bg-background text-foreground antialiased;

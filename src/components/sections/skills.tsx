@@ -5,7 +5,7 @@ import { skills } from "@/content/site";
 
 export function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-6xl scroll-mt-20 px-6 pt-28">
+    <section id="skills" className="mx-auto max-w-6xl mt-28 px-6">
       <SectionHeading index="03" label="Skills" title="What I work with." />
       <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {skills.map((s) => (

@@ -8,7 +8,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="mx-auto grid max-w-6xl scroll-mt-20 gap-10 px-6 pt-28 lg:grid-cols-[320px_1fr] lg:gap-16"
+      className="mx-auto grid max-w-6xl gap-10 mt-28 px-6 lg:grid-cols-[320px_1fr] lg:gap-16"
     >
       <div className="flex flex-col gap-8">
         <SectionHeading index="05" label="About" title="A bit about me." />

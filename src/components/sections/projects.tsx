@@ -49,7 +49,7 @@ function ProjectLink({ href, children }: { href: string; children: React.ReactNo
 
 export function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-6 pt-28">
+    <section id="projects" className="mx-auto max-w-6xl mt-28 px-6">
       <SectionHeading index="02" label="Projects" title="More things I've built." />
       <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => (
