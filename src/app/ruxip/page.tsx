@@ -88,7 +88,7 @@ export default function RuxipCaseStudy() {
               </div>
             )}
             <p className="mt-6 text-center text-sm text-muted-foreground">
-              The same demo that plays on ruxip.site: ask in plain English → review the plan → approve → it runs, with undo.
+              Ask in plain English → review the plan → approve → it runs, with undo.
             </p>
           </Card>
         </section>
