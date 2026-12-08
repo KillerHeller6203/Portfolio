@@ -5,9 +5,12 @@ import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
 
 const nav = [
-  { href: "#work", label: "Work" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#work", label: "Ruxip" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Navbar() {
@@ -22,13 +25,13 @@ export function Navbar() {
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2">
           {nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              className="hidden rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:block"
+              className="hidden rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground lg:block"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <ThemeToggle />
           <Button asChild size="sm">

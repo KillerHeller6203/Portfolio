@@ -17,6 +17,13 @@ Then open http://localhost:3000.
 Every word and link on the site is in **`src/content/site.ts`**.
 Lines marked `TODO` still need real values (domain, Ruxip links, résumé PDF).
 
+## Add a Ruxip demo video
+
+1. Put the video at `public/ruxip-demo.mp4` (keep it small, under ~10 MB).
+2. In `src/content/site.ts`, set `ruxip.video` to `"/ruxip-demo.mp4"`.
+
+It then plays at the top of the case study page (`/ruxip`) instead of the agent preview.
+
 ## Change the accent colour
 
 The site uses one neutral palette plus one accent colour.
@@ -41,9 +48,10 @@ Push to GitHub and import the repo on Vercel. No settings needed.
 
 ```
 src/
-  app/              layout, page, global styles (colours live here)
+  app/              layout, home page, global styles (colours live here)
+  app/ruxip/        the Ruxip case study page
   content/site.ts   all text and links
   components/
-    sections/       navbar, hero, focus, ruxip, projects, tech strip, experience, contact
+    sections/       navbar, hero, focus, ruxip, projects, skills, experience, about, contact
     ui/             shadcn/ui components (button, card, badge)
 ```

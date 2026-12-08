@@ -1,4 +1,5 @@
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { SectionHeading } from "@/components/section-heading";
 import { Badge } from "@/components/ui/badge";
@@ -26,12 +27,19 @@ export function Ruxip() {
     <section id="work" className="mx-auto max-w-6xl scroll-mt-20 px-6 pt-28">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading index="01" label="Featured" title={ruxip.title} />
-        <a
-          href={ruxip.caseStudy}
-          className="inline-flex items-center gap-1.5 text-[15px] font-medium hover:text-primary"
-        >
-          Read the case study <ArrowRight className="size-4" />
-        </a>
+        <div className="flex items-center gap-6 text-[15px] font-medium">
+          <a
+            href={ruxip.site}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
+          >
+            ruxip.site <ArrowUpRight className="size-4" />
+          </a>
+          <Link href={ruxip.caseStudy} className="inline-flex items-center gap-1.5 hover:text-primary">
+            Read the case study <ArrowRight className="size-4" />
+          </Link>
+        </div>
       </div>
 
       <div className="mt-9 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
