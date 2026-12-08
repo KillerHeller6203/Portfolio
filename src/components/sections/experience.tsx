@@ -8,7 +8,7 @@ export function Experience() {
       id="experience"
       className="mx-auto grid max-w-6xl scroll-mt-20 gap-10 px-6 pt-24 lg:grid-cols-[320px_1fr] lg:gap-16"
     >
-      <SectionHeading index="03" label="Experience" title="Where I've shipped." />
+      <SectionHeading index="04" label="Experience" title="Where I've shipped." />
 
       <ol className="flex flex-col gap-9 border-l pl-9">
         {experience.map((job) => (
