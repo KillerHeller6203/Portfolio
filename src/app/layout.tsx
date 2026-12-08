@@ -7,12 +7,14 @@ import { site } from "@/content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: `${site.name} — ${site.role}`,
   description: site.description,
   openGraph: {
     title: `${site.name} — ${site.role}`,
     description: site.description,
     type: "website",
+    url: site.url,
   },
 };
 

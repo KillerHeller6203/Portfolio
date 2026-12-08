@@ -15,7 +15,7 @@ Then open http://localhost:3000.
 ## Edit the content
 
 Every word and link on the site is in **`src/content/site.ts`**.
-Lines marked `TODO` still need real values (domain, Ruxip links, résumé PDF).
+Lines marked `TODO` still need real values (email, résumé PDF).
 
 ## The Ruxip demo
 

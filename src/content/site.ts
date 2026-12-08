@@ -3,7 +3,8 @@
 
 export const site = {
   name: "Sounak Dutta",
-  domain: "sounak.dev", // TODO: your real domain once you have one
+  domain: "sounakdutta.dev",
+  url: "https://sounakdutta.dev",
   role: "Backend & AI Engineer",
   location: "Kolkata, India · IST",
   availability: "Open to backend & AI engineering roles",
