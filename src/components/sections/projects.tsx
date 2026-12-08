@@ -33,33 +33,52 @@ function Visual({ visual }: { visual: Project["visual"] }) {
   );
 }
 
+function ProjectLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary"
+    >
+      {children}
+      <ArrowUpRight className="size-3.5" />
+    </a>
+  );
+}
+
 export function Projects() {
   return (
-    <section className="mx-auto max-w-6xl px-6 pt-28">
-      <SectionHeading index="02" label="More work" title="AI systems, measured." />
+    <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-6 pt-28">
+      <SectionHeading index="02" label="Projects" title="More things I've built." />
       <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => (
-          <a key={p.name} href={p.href} target="_blank" rel="noreferrer" className="group">
-            <Card className="h-full overflow-hidden transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-muted-foreground/40 group-hover:shadow-lg">
-              <div className="flex h-36 items-center justify-center border-b bg-muted/40">
-                <Visual visual={p.visual} />
+          <Card
+            key={p.name}
+            className="overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-muted-foreground/40 hover:shadow-lg"
+          >
+            <div className="relative flex h-36 items-center justify-center border-b bg-muted/40">
+              <Visual visual={p.visual} />
+              <Badge variant="outline" className="absolute left-4 top-4">
+                {p.category}
+              </Badge>
+            </div>
+            <div className="flex flex-1 flex-col gap-2.5 p-6">
+              <h3 className="text-lg font-semibold">{p.name}</h3>
+              <p className="text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {p.tags.map((t) => (
+                  <Badge key={t} variant="secondary">
+                    {t}
+                  </Badge>
+                ))}
               </div>
-              <div className="flex flex-1 flex-col gap-2.5 p-6">
-                <h3 className="flex items-center justify-between text-lg font-semibold">
-                  {p.name}
-                  <ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-primary" />
-                </h3>
-                <p className="text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
-                <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
-                  {p.tags.map((t) => (
-                    <Badge key={t} variant="outline">
-                      {t}
-                    </Badge>
-                  ))}
-                </div>
+              <div className="mt-auto flex gap-5 pt-4">
+                {p.live && <ProjectLink href={p.live}>Live demo</ProjectLink>}
+                {p.code && <ProjectLink href={p.code}>Code</ProjectLink>}
               </div>
-            </Card>
-          </a>
+            </div>
+          </Card>
         ))}
       </div>
     </section>
