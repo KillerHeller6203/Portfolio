@@ -151,20 +151,44 @@ export const skills = [
   { group: "Testing", items: ["pytest", "xUnit", "Vitest"] },
 ];
 
-export const experience = [
+export type Job = {
+  period: string;
+  role: string;
+  company: string;
+  current: boolean;
+  highlights?: { value: string; label: string }[];
+  bullets: string[];
+};
+
+export const experience: Job[] = [
   {
     period: "Jun 2026 — Present",
     role: "Platform / Backend Engineer",
     company: "Mentoria",
-    text: "Found and fixed a silent Celery Beat outage, stopped silent task loss with new queue routing, fixed Redis eviction of locks, and set up CI/CD and staging from zero.",
     current: true,
+    highlights: [
+      { value: "130+", label: "merged PRs in 3 months" },
+      { value: "−50%", label: "peak memory, job-sync worker" },
+      { value: "12×", label: "faster hot analytics query" },
+    ],
+    bullets: [
+      "Conceived and built an AI-powered LaTeX resume editor (Overleaf-style) end to end: a sandboxed LaTeX/XeLaTeX compile service, 60+ templates with a font picker, and an LLM chat assistant with plan-based limits that rewrites resumes with preview, apply and undo.",
+      "Shipped 130+ merged PRs to a production FastAPI + Next.js platform in 3 months, spanning the email outreach engine, the job-data pipeline, observability and frontend performance.",
+      "Hardened the automated email outreach and follow-up engine: crash recovery for stuck sends, mailbox reconnect handling, deadlock fixes, and correct sequence stops, using Celery, PostgreSQL row locking and idempotent claims.",
+      "Cut the daily job-sync worker's peak memory by ~50% (3.7 GB to 1.8 GB) with paged loading, and sped up a hot analytics query 12× (32.5 s to 2.6 s).",
+      "Built A/B testing infrastructure for outreach emails (randomized, sticky assignment, recorded at send time) and ran experiments on follow-up timing and subject lines.",
+      "Set up production observability: Sentry across the API and 4 Celery workers, PostHog analytics, log secret redaction, and Metabase dashboards tracking key product metrics.",
+      "Found and fixed a silent Celery Beat outage, stopped silent task loss with new queue routing, fixed Redis eviction of locks, and set up CI/CD and staging from zero.",
+    ],
   },
   {
     period: "Mar — May 2026",
     role: "AI Engineer",
     company: "CubeStaX",
-    text: "Built multi-step LangGraph agents, grounded RAG pipelines and MCP servers for production apps.",
     current: false,
+    bullets: [
+      "Built multi-step LangGraph agents, grounded RAG pipelines and MCP servers for production apps.",
+    ],
   },
 ];
 
@@ -178,7 +202,7 @@ export const education = {
 export const about = {
   photo: "/profile.jpg",
   paragraphs: [
-    "I'm a backend-focused engineer from Kolkata who likes the unglamorous part of software: keeping it running. At Mentoria I own platform reliability for a production job-search product, from Celery schedulers and Redis to Postgres connection pools, CI/CD and staging.",
+    "I'm a backend-focused engineer from Kolkata who likes the unglamorous part of software: keeping it running. At Mentoria I work across a production FastAPI + Next.js platform: I built its AI-powered LaTeX resume editor, hardened the email outreach engine, and look after reliability from Celery workers and Postgres to observability.",
     "On the side I built Ruxip on my own, end to end: a Windows desktop app, its server, its website, and billing with real payments. Before Mentoria I built LangGraph agents, RAG pipelines and MCP servers at CubeStaX.",
     "I'm finishing my B.Tech at VIT and looking for backend or AI engineering roles where reliability matters.",
   ],
