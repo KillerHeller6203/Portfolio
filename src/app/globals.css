@@ -91,6 +91,54 @@
   }
 }
 
+/* ---------- Ruxip demo (copied from ruxip-web so it looks exactly like ruxip.site) ---------- */
+@theme {
+  --color-ink: #09090b;
+  --color-ink-2: #0f0f12;
+  --color-ink-3: #16161a;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.14);
+  --color-fg: #ededef;
+  --color-fg-2: #a1a1aa;
+  --color-fg-3: #6b6b74;
+  --color-leaf: #6bf0b4;
+  --color-leaf-2: #2cc995;
+  --color-leaf-3: #0e9a74;
+  --color-amber: #f5b14c;
+  --color-rose: #f27a7a;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@property --beam { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+@layer components {
+  /* A light that travels round a border, for the demo window. */
+  .beam { position: relative; isolation: isolate; }
+  .beam::before {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; z-index: -1;
+    background: conic-gradient(from var(--beam), transparent 0 70%, rgb(107 240 180 / 0.0) 72%, #6bf0b4 82%, #e9fff6 86%, transparent 92%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: beam 6s linear infinite;
+  }
+  @keyframes beam { to { --beam: 360deg; } }
+
+  /* Gradient text with a slow sheen sweeping across. */
+  .sheen {
+    background: linear-gradient(100deg, #ededef 0%, #ededef 40%, #b9ffe0 50%, #ededef 60%, #ededef 100%);
+    background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 7s var(--ease-out-expo) infinite;
+  }
+  @keyframes sheen { 0% { background-position: 120% 0; } 60%, 100% { background-position: -20% 0; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding-inline: 18px; border-radius: 999px;
+    font-size: 14.5px; font-weight: 550; letter-spacing: -0.01em; white-space: nowrap; transition: transform .2s var(--ease-out-expo), background .2s, border-color .2s, color .2s; }
+  .btn-leaf { background: linear-gradient(180deg, #7df5c0, #2cc995); color: #04130d; box-shadow: 0 8px 30px -8px rgb(44 201 149 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.4); }
+  .btn-ghost { border: 1px solid var(--color-line-2); color: var(--color-fg); background: rgb(255 255 255 / 0.02); }
+  .btn-sm { height: 36px; padding-inline: 14px; font-size: 13.5px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding-inline: 12px; border-radius: 999px; font-size: 13px; color: var(--color-fg-2); border: 1px solid var(--color-line); background: rgb(255 255 255 / 0.025); }
+}
+
 /* Faint grid behind the hero, fading out downwards */
 .bg-grid {
   background-image:
@@ -102,7 +150,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-blink {
+  .animate-blink,
+  .beam::before,
+  .sheen {
     animation: none;
   }
   html {

@@ -19,8 +19,10 @@ Lines marked `TODO` still need real values (domain, Ruxip links, résumé PDF).
 
 ## The Ruxip demo
 
-The hero and the case study page (`/ruxip`) play an animated Ruxip demo
-(`src/components/agent-demo.tsx`), the same one as on ruxip.site.
+The hero and the case study page (`/ruxip`) play the Ruxip demo exactly as on ruxip.site.
+Its files are copied from ruxip-web into `src/components/ruxip/` (demo window, logo, icons, tilt),
+and its colours and styles are in the "Ruxip demo" block of `src/app/globals.css`.
+If you change the demo on ruxip.site, copy `demo-window.tsx` over again.
 
 To show a screen recording on the case study page instead:
 

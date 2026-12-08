@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { AgentDemo } from "@/components/agent-demo";
+import { RuxipDemo } from "@/components/ruxip/ruxip-demo";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,13 +21,13 @@ export function Hero() {
         className="absolute left-1/2 top-[-380px] h-[720px] w-[1040px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--primary)_14%,transparent),transparent)]"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-20 lg:grid-cols-[1fr_480px] lg:pt-28">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-20 lg:grid-cols-[1fr_540px] lg:pt-28">
         <div className="flex flex-col gap-6">
           <Badge variant="outline" className="gap-2 px-3 py-1 text-[13px]">
             <span className="size-1.5 rounded-full bg-primary" />
             {site.availability}
           </Badge>
-          <h1 className="text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl lg:text-[54px]">
+          <h1 className="text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl lg:text-[46px]">
             {site.headline.intro}
             <br />
             {site.headline.main} <span className="text-primary">{site.headline.accent}</span>
@@ -57,7 +57,7 @@ export function Hero() {
           </div>
         </div>
 
-        <AgentDemo />
+        <RuxipDemo />
       </div>
     </section>
   );

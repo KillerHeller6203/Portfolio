@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
-import { AgentDemo } from "@/components/agent-demo";
+import { RuxipDemo } from "@/components/ruxip/ruxip-demo";
 import { Contact, Footer } from "@/components/sections/contact";
 import { Navbar } from "@/components/sections/navbar";
 import { Badge } from "@/components/ui/badge";
@@ -83,8 +83,8 @@ export default function RuxipCaseStudy() {
                 className="w-full max-w-4xl rounded-lg border"
               />
             ) : (
-              <div className="w-full max-w-[520px]">
-                <AgentDemo />
+              <div className="w-full max-w-[760px]">
+                <RuxipDemo />
               </div>
             )}
             <p className="mt-6 text-center text-sm text-muted-foreground">
