@@ -49,9 +49,12 @@ export const ruxip = {
   title: "Ruxip — an AI agent that asks first.",
   summary:
     "The AI never runs commands on its own. It picks from a fixed menu of actions; my code validates, previews, runs and logs every one. I built the desktop app, server, website and billing alone.",
-  site: "#", // TODO: Ruxip website URL
-  caseStudy: "#", // TODO: case study page or blog post
-  stack: ["C# / .NET 8", "WPF", "ASP.NET", "Next.js", "Supabase", "Razorpay"],
+  site: "https://ruxip.site",
+  caseStudy: "/ruxip",
+  // Put a demo video at public/ruxip-demo.mp4 and set this to "/ruxip-demo.mp4"
+  // to show it at the top of the case study page.
+  video: "",
+  stack: ["C# / .NET 8", "WPF", "ASP.NET Core", "xUnit", "Next.js", "Supabase", "Razorpay"],
   architecture: {
     app: { name: "WPF app", note: ".NET 8" },
     server: { name: "ASP.NET server", note: "credits · relay" },
@@ -75,48 +78,77 @@ export const ruxip = {
 
 export type Project = {
   name: string;
+  category: "AI" | "Backend" | "Full-stack";
   text: string;
   tags: string[];
-  href: string;
+  live?: string; // live demo
+  code?: string; // source on GitHub
   visual: { kind: "flow"; steps: [string, string, string] } | { kind: "bars" };
 };
 
 export const projects: Project[] = [
   {
     name: "AI Avatar Interview",
-    text: "Real-time voice interviews with Whisper and a streaming LLM over WebSockets.",
-    tags: ["FastAPI", "WebSockets", "Next.js"],
-    href: "https://github.com/KillerHeller6203/Ai-Avatar-Interaction",
+    category: "AI",
+    text: "Real-time voice interviews with Whisper and a streaming LLM over WebSockets, with separate STT, LLM and TTS services.",
+    tags: ["FastAPI", "WebSockets", "Whisper", "Next.js"],
+    live: "https://frontend-nine-zeta-70.vercel.app/",
+    code: "https://github.com/KillerHeller6203/Ai-Avatar-Interaction",
     visual: { kind: "flow", steps: ["STT", "LLM", "TTS"] },
   },
   {
     name: "RAG Retrieval Benchmark",
-    text: "Vector search vs reranking vs HyDE, backed by a 25-test pytest suite.",
-    tags: ["FAISS", "HyDE", "pytest"],
-    href: "https://github.com/KillerHeller6203/Teleport-Sementic-RAG-Vector-Search",
+    category: "AI",
+    text: "Vector search vs reranking vs HyDE, measured on MRR, Hit@3 and latency, backed by a 25-test pytest suite.",
+    tags: ["FAISS", "HyDE", "Cross-encoder", "pytest"],
+    live: "https://teleport-sementic-rag-vector-search-psi.vercel.app/",
+    code: "https://github.com/KillerHeller6203/Teleport-Sementic-RAG-Vector-Search",
     visual: { kind: "bars" },
   },
   {
     name: "SAP O2C Graph Explorer",
-    text: "Plain-English questions over 19 SAP tables, with injection guardrails.",
-    tags: ["Gemini", "D3.js", "Live demo"],
-    href: "https://sap-o2c-graph-explorer-2nd1.onrender.com/",
+    category: "AI",
+    text: "Plain-English questions over 19 SAP tables: NL→SQL, grounded answers, injection guardrails and a live D3 graph.",
+    tags: ["Gemini", "SQLAlchemy", "D3.js"],
+    live: "https://sap-o2c-graph-explorer-2nd1.onrender.com/",
+    code: "https://github.com/KillerHeller6203/sap_o2c_graph_explorer",
     visual: { kind: "flow", steps: ["question", "SQL", "graph"] },
+  },
+  {
+    name: "Microservices Blog Platform",
+    category: "Backend",
+    text: "A monolith split into user, post, category and auth services behind a Spring Cloud Gateway, secured with JWT and run in Docker.",
+    tags: ["Java", "Spring Boot", "Spring Cloud Gateway", "JWT", "Docker"],
+    code: "https://github.com/KillerHeller6203/blog-microservices-backend",
+    visual: { kind: "flow", steps: ["gateway", "services", "Postgres"] },
+  },
+  {
+    name: "Support Ticket System",
+    category: "Full-stack",
+    text: "Django REST + React ticketing with search, status workflows, analytics and an LLM that suggests category and priority.",
+    tags: ["Django REST", "React", "PostgreSQL", "Docker"],
+    code: "https://github.com/KillerHeller6203/Improved-Support-Ticket-System",
+    visual: { kind: "flow", steps: ["ticket", "LLM", "priority"] },
+  },
+  {
+    name: "Real-Time Chat Backend",
+    category: "Backend",
+    text: "Spring Boot WebSocket chat with JWT auth, role-based access, chat rooms and message history, tested with 100+ sessions.",
+    tags: ["Java", "Spring Boot", "WebSockets", "Spring Security"],
+    code: "https://github.com/KillerHeller6203/Chat-Application",
+    visual: { kind: "flow", steps: ["client", "WebSocket", "rooms"] },
   },
 ];
 
-export const tech = [
-  "Python",
-  "FastAPI",
-  "Celery",
-  "PostgreSQL",
-  "Redis",
-  "LangGraph",
-  "MCP",
-  "C# / .NET",
-  "Spring Boot",
-  "Docker",
-  "Next.js",
+export const skills = [
+  { group: "Languages", items: ["Python", "Java", "C#", "TypeScript", "JavaScript", "SQL"] },
+  { group: "Backend", items: ["FastAPI", "Celery", "SQLAlchemy", "Django REST", "Spring Boot", "ASP.NET Core", "REST APIs", "WebSockets"] },
+  { group: "AI & LLMs", items: ["LangGraph", "MCP servers", "RAG", "FAISS", "Qdrant", "OpenAI & Anthropic APIs", "Prompt caching", "Whisper"] },
+  { group: "Data", items: ["PostgreSQL", "Redis", "Supabase", "SQLite", "ChromaDB"] },
+  { group: "Desktop (Ruxip)", items: [".NET 8", "WPF", "Windows APIs", "PowerShell", "Inno Setup installer"] },
+  { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "D3.js"] },
+  { group: "Cloud & DevOps", items: ["Docker", "GitHub Actions", "Render", "Vercel", "Cloudflare", "Razorpay"] },
+  { group: "Testing", items: ["pytest", "xUnit", "Vitest"] },
 ];
 
 export const experience = [
@@ -141,4 +173,70 @@ export const education = {
   school: "Vellore Institute of Technology",
   period: "2022 — Present",
   detail: "CGPA 8.77",
+};
+
+export const about = {
+  photo: "/profile.jpg",
+  paragraphs: [
+    "I'm a backend-focused engineer from Kolkata who likes the unglamorous part of software: keeping it running. At Mentoria I own platform reliability for a production job-search product, from Celery schedulers and Redis to Postgres connection pools, CI/CD and staging.",
+    "On the side I built Ruxip on my own, end to end: a Windows desktop app, its server, its website, and billing with real payments. Before Mentoria I built LangGraph agents, RAG pipelines and MCP servers at CubeStaX.",
+    "I'm finishing my B.Tech at VIT and looking for backend or AI engineering roles where reliability matters.",
+  ],
+  facts: [
+    { label: "Based in", value: "Kolkata, India" },
+    { label: "Studying", value: "B.Tech, VIT · CGPA 8.77" },
+    { label: "Focus", value: "Backend, platform, AI agents" },
+    { label: "Open to", value: "Backend & AI engineering roles" },
+  ],
+};
+
+// The Ruxip case study page (/ruxip)
+export const caseStudy = {
+  intro:
+    "Ruxip is a local AI agent for Windows. You type what you want in plain English, like “move all PDFs from Downloads into Documents\\PDFs”. Ruxip turns it into a plan of concrete actions, shows you a preview, and runs it only after you approve. Every action is logged.",
+  role: "Solo — design, desktop app, server, website, billing and release",
+  links: [
+    { label: "Visit ruxip.site", href: "https://ruxip.site" },
+  ],
+  sections: [
+    {
+      title: "The problem",
+      body: [
+        "Most AI assistants can talk about your files but can't safely act on them. Letting a model run shell commands directly is risky: one bad command can delete or move the wrong things.",
+        "I wanted an assistant that does real work on a PC while the user stays in control of every change.",
+      ],
+    },
+    {
+      title: "The one safety rule",
+      body: [
+        "The AI never runs commands on its own. It can only choose from a fixed menu of actions, such as listing, moving or renaming files. My own code validates each action, shows a preview, executes it and logs it.",
+        "Read-only actions run straight away. Anything that changes the system waits for approval. The single exception, running a PowerShell script, shows the whole script first, never runs with admin rights, and refuses dangerous scripts outright.",
+      ],
+    },
+    {
+      title: "What I built",
+      body: [
+        "A WPF desktop app on .NET 8 with a chat window and a terminal mode. An ASP.NET Core server that handles accounts with email-code sign-in, relays AI requests with daily allowances, takes payments, and collects support tickets and crash reports. A Next.js website for download, pricing, sign-in and account pages.",
+      ],
+    },
+    {
+      title: "Credits and billing",
+      body: [
+        "Every request is charged in credits for what it really cost: new prompt tokens, cached tokens, reply tokens and images, each at its model's price. Users get free daily credits, can buy credit packs, or go Pro.",
+        "Payments run through Razorpay. A test suite checks that every pack and plan stays profitable even if every credit is used, so a price change can't quietly lose money.",
+      ],
+    },
+    {
+      title: "Shipping it",
+      body: [
+        "The installer is built with Inno Setup and published through GitHub Releases. The server runs on Render with a Supabase Postgres database, the website runs on Vercel, and the domain and support email run through Cloudflare. GitHub Actions runs the checks.",
+      ],
+    },
+    {
+      title: "Testing",
+      body: [
+        "The desktop app and core have 860+ xUnit tests that run without any API key, and the website has Vitest tests. They include the checks that keep pricing profitable.",
+      ],
+    },
+  ],
 };
