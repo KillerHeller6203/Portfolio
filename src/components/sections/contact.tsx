@@ -26,11 +26,29 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-6 py-12 text-sm text-muted-foreground sm:flex-row">
-      <p>
-        © 2026 {site.name}
-      </p>
-      <p>Built with Next.js, Tailwind CSS and shadcn/ui</p>
+    <footer className="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-6 py-12 text-sm text-muted-foreground sm:flex-row">
+      <p>© 2026 {site.name}</p>
+      <div className="flex gap-5">
+        <a
+          href={site.links.github}
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-foreground"
+        >
+          GitHub
+        </a>
+        <a
+          href={site.links.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-foreground"
+        >
+          LinkedIn
+        </a>
+        <a href={`mailto:${site.links.email}`} className="hover:text-foreground">
+          Email
+        </a>
+      </div>
     </footer>
   );
 }
